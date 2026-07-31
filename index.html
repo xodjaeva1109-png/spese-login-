@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space — Вход</title>
+<style>
+  :root{
+    --bg:#0a0c14;
+    --bg2:#11141f;
+    --gold:#e8b34c;
+    --teal:#2dd4bf;
+    --violet:#6d5acd;
+    --ink:#f4f2ec;
+    --muted:#8b8fa3;
+    --card:#12151f;
+    --card-border:#232838;
+  }
+  *{ box-sizing:border-box; }
+  html,body{
+    margin:0; padding:0; height:100%;
+    background:var(--bg);
+    font-family:'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow:hidden;
+  }
+
+  .stage{
+    position:relative; width:100%; height:100vh;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  .sky{
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 60% 45% at 20% 15%, rgba(109,90,205,0.18), transparent 60%),
+      radial-gradient(ellipse 55% 40% at 82% 78%, rgba(45,212,191,0.14), transparent 60%),
+      radial-gradient(ellipse 40% 30% at 85% 10%, rgba(232,179,76,0.10), transparent 60%),
+      var(--bg);
+  }
+  .stars{ position:absolute; inset:0; }
+  .star{
+    position:absolute;
+    width:2px; height:2px;
+    background:rgba(244,242,236,0.6);
+    border-radius:50%;
+    animation:twinkle 4s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:0.15; }
+    50%{ opacity:0.9; }
+  }
+
+  .content{
+    position:relative; z-index:2;
+    display:flex; flex-direction:column; align-items:center; gap:14px;
+    width:100%; max-width:420px; padding:24px;
+  }
+
+  #logoCanvas{ width:320px; height:110px; display:block; }
+
+  .tagline{
+    font-size:12px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-top:-6px;
+    margin-bottom:6px;
+  }
+
+  .card{
+    width:100%;
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-top:2px solid var(--gold);
+    border-radius:14px;
+    box-shadow:0 30px 80px rgba(0,0,0,0.55);
+    padding:28px 26px 30px;
+    color:var(--ink);
+    animation:cardIn 0.6s cubic-bezier(.2,.9,.25,1) both;
+  }
+  @keyframes cardIn{
+    from{ opacity:0; transform:translateY(18px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .card-top{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:20px;
+  }
+  .offerta{
+    display:flex; align-items:center; gap:6px;
+    font-size:12px; color:var(--muted); cursor:pointer;
+  }
+  .offerta svg{ width:13px; height:13px; opacity:0.7; }
+  .lang{
+    display:flex; align-items:center; gap:6px;
+    font-size:12px; font-weight:600;
+    background:var(--bg2);
+    padding:6px 12px;
+    border-radius:6px;
+    cursor:pointer;
+    border:1px solid var(--card-border);
+    color:var(--ink);
+  }
+  .lang .dot{ width:6px; height:6px; border-radius:50%; background:var(--teal); }
+
+  h1{
+    font-size:20px; font-weight:700; margin:0 0 4px;
+    color:var(--ink);
+    letter-spacing:-0.2px;
+  }
+  .subtitle{
+    font-size:13px; color:var(--muted); margin:0 0 20px;
+  }
+
+  .tabs{
+    display:flex; gap:8px;
+    margin-bottom:18px;
+  }
+  .tab{
+    flex:1; text-align:center; padding:11px 0;
+    font-size:13px; font-weight:600;
+    border-radius:8px; cursor:pointer;
+    color:var(--muted);
+    background:transparent;
+    border:1px solid var(--card-border);
+    transition:all 0.2s ease;
+    user-select:none;
+  }
+  .tab.active{
+    color:var(--bg);
+    background:var(--gold);
+    border-color:var(--gold);
+  }
+
+  .field{ margin-bottom:12px; }
+  .field label{
+    display:block; font-size:11px; letter-spacing:1px; text-transform:uppercase;
+    color:var(--muted); margin-bottom:6px;
+  }
+  .field input{
+    width:100%; padding:13px 14px;
+    border-radius:8px;
+    border:1px solid var(--card-border);
+    background:var(--bg2);
+    font-size:14px; color:var(--ink);
+    outline:none;
+    transition:border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .field input::placeholder{ color:#565b6e; }
+  .field input:focus{
+    border-color:var(--teal);
+    box-shadow:0 0 0 3px rgba(45,212,191,0.15);
+  }
+
+  .submit{
+    width:100%; border:none; padding:14px 0;
+    border-radius:8px; font-size:14px; font-weight:700;
+    letter-spacing:0.4px;
+    color:var(--bg); cursor:pointer;
+    background:var(--gold);
+    margin-top:10px;
+    transition:transform 0.15s ease, filter 0.2s ease;
+  }
+  .submit:hover{ filter:brightness(1.08); }
+  .submit:active{ transform:scale(0.99); }
+
+  .footer-link{
+    text-align:center; font-size:12px; margin-top:18px; color:var(--muted);
+  }
+  .footer-link a{ color:var(--teal); font-weight:600; text-decoration:none; }
+  .footer-link a:hover{ text-decoration:underline; }
+
+  @media (max-width:480px){ #logoCanvas{ width:250px; height:90px; } }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="sky"></div>
+  <div class="stars" id="stars"></div>
+
+  <div class="content">
+    <canvas id="logoCanvas" width="640" height="220"></canvas>
+    <p class="tagline">Учебная платформа</p>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="offerta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/></svg>
+          Оферта
+        </div>
+        <div class="lang"><span class="dot"></span> Рус</div>
+      </div>
+
+      <h1>Вход в аккаунт</h1>
+      <p class="subtitle">Выберите свою роль и продолжите</p>
+
+      <div class="tabs" id="tabs">
+        <div class="tab active" data-tab="student">Студент</div>
+        <div class="tab" data-tab="parent">Родитель</div>
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label>Логин</label>
+          <input type="text" id="loginId" placeholder="Введите ID" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label>Пароль</label>
+          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="submit">Продолжить</button>
+      </form>
+
+      <p class="footer-link">Впервые здесь? <a href="#">Создать аккаунт</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ===== background stars ===== */
+  const starsWrap = document.getElementById('stars');
+  for(let i=0;i<60;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random()*100 + '%';
+    s.style.top = Math.random()*100 + '%';
+    s.style.animationDelay = (Math.random()*4) + 's';
+    s.style.width = s.style.height = (1 + Math.random()*1.6) + 'px';
+    starsWrap.appendChild(s);
+  }
+
+  /* ===== tabs ===== */
+  const tabs = document.getElementById('tabs');
+  tabs.querySelectorAll('.tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      tabs.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  document.getElementById('loginForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const btn = e.target.querySelector('.submit');
+    const original = btn.textContent;
+    btn.textContent = 'Входим...';
+    btn.disabled = true;
+    setTimeout(()=>{ btn.textContent = original; btn.disabled = false; }, 1200);
+  });
+
+  /* ===== Constellation logo: nodes + connecting lines, magnetic repel ===== */
+  const canvas = document.getElementById('logoCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+
+  const off = document.createElement('canvas');
+  off.width = W; off.height = H;
+  const octx = off.getContext('2d');
+  octx.fillStyle = '#fff';
+  octx.font = '700 130px "Segoe UI", Arial, sans-serif';
+  octx.textBaseline = 'alphabetic';
+  octx.fillText('SPACE', 6, 150);
+  const imgData = octx.getImageData(0,0,W,H).data;
+
+  const GRID = 12;
+  const nodes = [];
+  for(let y=0; y<H; y+=GRID){
+    for(let x=0; x<W; x+=GRID){
+      const idx = (y*W + x)*4 + 3;
+      if(imgData[idx] > 120){
+        nodes.push({
+          baseX:x, baseY:y, x:x, y:y, vx:0, vy:0,
+          phase:Math.random()*Math.PI*2, speed:0.5+Math.random()*0.6
+        });
+      }
+    }
+  }
+
+  let localMouseX = -9999, localMouseY = -9999;
+  canvas.addEventListener('mousemove', (e)=>{
+    const rect = canvas.getBoundingClientRect();
+    localMouseX = (e.clientX - rect.left) * (W/rect.width);
+    localMouseY = (e.clientY - rect.top) * (H/rect.height);
+  });
+  canvas.addEventListener('mouseleave', ()=>{ localMouseX=-9999; localMouseY=-9999; });
+
+  const REPEL_RADIUS = 100;
+  const REPEL_STRENGTH = 900;
+  const SPRING = 0.05;
+  const DAMPING = 0.84;
+  const LINK_DIST = 16;
+
+  let t = 0;
+  function animate(){
+    t += 0.016;
+    ctx.clearRect(0,0,W,H);
+
+    for(const p of nodes){
+      const wobbleX = Math.sin(t*p.speed + p.phase) * 1.6;
+      const wobbleY = Math.cos(t*p.speed*1.2 + p.phase) * 1.6;
+      const targetX = p.baseX + wobbleX;
+      const targetY = p.baseY + wobbleY;
+
+      const dx = p.x - localMouseX;
+      const dy = p.y - localMouseY;
+      const dist = Math.sqrt(dx*dx + dy*dy) || 0.001;
+      if(dist < REPEL_RADIUS){
+        const force = (1 - dist/REPEL_RADIUS) * REPEL_STRENGTH / dist;
+        p.vx += dx * force * 0.0016;
+        p.vy += dy * force * 0.0016;
+      }
+
+      p.vx += (targetX - p.x) * SPRING;
+      p.vy += (targetY - p.y) * SPRING;
+      p.vx *= DAMPING;
+      p.vy *= DAMPING;
+      p.x += p.vx;
+      p.y += p.vy;
+    }
+
+    ctx.strokeStyle = 'rgba(45,212,191,0.25)';
+    ctx.lineWidth = 1;
+    for(let i=0;i<nodes.length;i++){
+      for(let j=i+1;j<nodes.length;j++){
+        const a = nodes[i], b = nodes[j];
+        const dx = a.x-b.x, dy = a.y-b.y;
+        const d2 = dx*dx+dy*dy;
+        if(d2 < LINK_DIST*LINK_DIST){
+          ctx.beginPath();
+          ctx.moveTo(a.x,a.y);
+          ctx.lineTo(b.x,b.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    for(const p of nodes){
+      ctx.beginPath();
+      ctx.fillStyle = '#f4f2ec';
+      ctx.arc(p.x, p.y, 1.6, 0, Math.PI*2);
+      ctx.fill();
+    }
+
+    requestAnimationFrame(animate);
+  }
+  animate();
+</script>
+
+</body>
+</html>
